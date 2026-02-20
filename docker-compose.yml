@@ -1,0 +1,13 @@
+services:
+  dragonegg-server:
+    build: .
+    ports:
+      - "9877:9877"
+    volumes:
+      - dragonegg-data:/app/data
+    environment:
+      - DRAGONEGG_KEY=${DRAGONEGG_KEY:-}
+    restart: unless-stopped
+
+volumes:
+  dragonegg-data:
